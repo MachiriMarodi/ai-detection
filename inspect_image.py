@@ -80,16 +80,10 @@ def analyze_noise_residual(img_bgr):
         "noise_kurt_r": float(kurtosis(residual[:, :, 2].flatten())),
     }, residual
 
-def append_to_dataset(record, jsonl_path="image_dataset.jsonl", csv_path="image_dataset.csv"):
-    with open(jsonl_path, "a", encoding="utf-8") as jf:
-        jf.write(json.dumps(record) + "\n")
+from deduplicate_datasets import upsert_record
 
-    file_exists = os.path.isfile(csv_path)
-    with open(csv_path, "a", newline="", encoding="utf-8") as cf:
-        writer = csv.DictWriter(cf, fieldnames=list(record.keys()))
-        if not file_exists:
-            writer.writeheader()
-        writer.writerow(record)
+def append_to_dataset(record, jsonl_path="image_dataset.jsonl", csv_path="image_dataset.csv"):
+    upsert_record(record, jsonl_path=jsonl_path, csv_path=csv_path, key="filename")
 
 def inspect_image(filepath, label="unknown", show_raw=False, export=False):
     if not os.path.exists(filepath):

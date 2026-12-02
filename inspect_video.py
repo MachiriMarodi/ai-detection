@@ -151,16 +151,10 @@ def extract_and_analyze_audio(video_path, wav_path, show_raw=False):
         "pitch_f0_std_hz": float(np.std(valid_f0)) if len(valid_f0) > 0 else 0.0
     }
 
-def append_to_dataset(record, jsonl_path="video_dataset.jsonl", csv_path="video_dataset.csv"):
-    with open(jsonl_path, "a", encoding="utf-8") as jf:
-        jf.write(json.dumps(record) + "\n")
+from deduplicate_datasets import upsert_record
 
-    file_exists = os.path.isfile(csv_path)
-    with open(csv_path, "a", newline="", encoding="utf-8") as cf:
-        writer = csv.DictWriter(cf, fieldnames=list(record.keys()))
-        if not file_exists:
-            writer.writeheader()
-        writer.writerow(record)
+def append_to_dataset(record, jsonl_path="video_dataset.jsonl", csv_path="video_dataset.csv"):
+    upsert_record(record, jsonl_path=jsonl_path, csv_path=csv_path, key="filename")
 
 def inspect_video(filepath, label="unknown", max_frames=150, show_raw=False, export=False):
     if not os.path.exists(filepath):
