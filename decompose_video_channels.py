@@ -111,10 +111,12 @@ def decompose_video(
         writers["green"].write(green_vis)
         writers["blue"].write(blue_vis)
 
-        # 4. Write 15x Amplified High-Frequency Noise Residual video
+        # 4. Compute & write 15x Amplified High-Frequency Noise Residual video + per-frame PNG
         denoised = cv2.GaussianBlur(frame_bgr, (3, 3), 0)
         residual = np.abs(frame_bgr.astype(np.float32) - denoised.astype(np.float32))
         residual_amp = np.clip(residual * 15.0, 0, 255).astype(np.uint8)
+        if save_channel_pngs:
+            cv2.imwrite(os.path.join(png_dir, f"video_frame{frame_idx:04d}_noise15x_{height}x{width}.png"), residual_amp)
         writers["noise"].write(residual_amp)
 
         frame_idx += 1
