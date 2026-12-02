@@ -8,3 +8,4 @@ __pycache__/
 *.csv
 *.jsonl
 raw_grids/
+ai_samples/
