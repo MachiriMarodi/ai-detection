@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1060" width="1440" height="1060" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="1060" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="1400" height="68" rx="10" fill="#0f172a"/>
+  <text x="42" y="46" fill="#ffffff" font-size="22" font-weight="bold">ANATOMY OF A DIGITAL VIDEO (video.mp4 — 720 × 1280 px @ 30 FPS, 50.85 s)</text>
+  <text x="42" y="70" fill="#94a3b8" font-size="13">Multiplexed MP4 Container (17.87 MB) → 4D Visual Tensor (3.92 GB Raw) + Temporal Optical Flow + Synchronized Audio Waveform &amp; STFT Grid</text>
+
+  <!-- ==================== TOP: MP4 MULTIPLEXED CONTAINER ==================== -->
+  <rect x="20" y="100" width="1400" height="135" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="20" y="100" width="1400" height="32" rx="10" fill="#1e293b"/>
+  <text x="38" y="121" fill="#ffffff" font-size="13" font-weight="bold">1. MP4 / ISO-BMFF CONTAINER ON DISK (17,866,265 Bytes | Total Bitrate: 2,810,882 bps | Compression: 235.5 : 1)</text>
+
+  <!-- MP4 Atom Boxes -->
+  <rect x="40" y="146" width="180" height="72" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text x="130" y="170" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">ftyp Atom</text>
+  <text x="130" y="188" text-anchor="middle" font-size="10" fill="#334155">File Type Header</text>
+  <text x="130" y="204" text-anchor="middle" font-size="10" fill="#475569">isom / avc1 / mp41</text>
+
+  <rect x="235" y="146" width="250" height="72" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="360" y="170" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350f">moov Atom (Index &amp; Timing)</text>
+  <text x="360" y="188" text-anchor="middle" font-size="10" fill="#92400e">Presentation Time Stamps (PTS)</text>
+  <text x="360" y="204" text-anchor="middle" font-size="10" fill="#92400e">Synchronizes Video Frames &amp; Audio</text>
+
+  <rect x="500" y="146" width="900" height="72" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="520" y="167" font-size="12" font-weight="bold" fill="#0f172a">mdat Atom (Interleaved Media Data Chunks — Demuxed by FFmpeg into Two Parallel Streams):</text>
+
+  <rect x="520" y="176" width="430" height="32" rx="4" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="735" y="196" text-anchor="middle" font-size="11" font-weight="bold" fill="#4c1d95">Stream #0: H.264 High Video (720×1280, yuv420p, 30 fps, 2.74 Mbps)</text>
+
+  <rect x="965" y="176" width="415" height="32" rx="4" fill="#ccfbf1" stroke="#0d9488"/>
+  <text x="1172" y="196" text-anchor="middle" font-size="11" font-weight="bold" fill="#115e59">Stream #1: AAC Stereo Audio (44,100 Hz, 2 ch, 66.8 kbps)</text>
+
+  <!-- Demux Arrows -->
+  <line x1="735" y1="208" x2="540" y2="262" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-purple)"/>
+  <line x1="1172" y1="208" x2="1172" y2="262" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr-teal)"/>
+
+  <!-- ==================== LEFT: 4D VISUAL TENSOR & TIME COMPONENT ==================== -->
+  <rect x="20" y="268" width="880" height="515" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="20" y="268" width="880" height="34" rx="10" fill="#5b21b6"/>
+  <text x="38" y="290" fill="#ffffff" font-size="13.5" font-weight="bold">2. VISUAL + TIME COMPONENT: 4D TENSOR (T × H × W × C) &amp; TEMPORAL DYNAMICS</text>
+
+  <text x="38" y="322" font-size="12.5" font-weight="bold" fill="#0f172a">4D Tensor Dimensions: (1522 Frames, 1280 Height, 720 Width, 3 RGB Channels)</text>
+  <text x="38" y="340" font-size="11" fill="#475569">Single Frame = 2,764,800 Bytes (2.64 MB)  |  Full Uncompressed Video = 4,208,025,600 Bytes (3.92 GB in RAM)</text>
+
+  <!-- Filmstrip / Time Axis Stack of Frames -->
+  <g transform="translate(55, 365)">
+    <!-- Frame t=1521 (Back) -->
+    <rect x="210" y="0" width="135" height="220" rx="4" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="277" y="22" text-anchor="middle" font-size="10" font-weight="bold" fill="#5b21b6">Frame #1521</text>
+    <text x="277" y="36" text-anchor="middle" font-size="9" fill="#6b21a8">t = 50.70 s</text>
+
+    <!-- Intermediate Frames -->
+    <rect x="140" y="18" width="135" height="220" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="207" y="40" text-anchor="middle" font-size="10" font-weight="bold" fill="#5b21b6">Frame #2</text>
+    <text x="207" y="54" text-anchor="middle" font-size="9" fill="#6b21a8">t = 0.067 s</text>
+
+    <!-- Frame #1 -->
+    <rect x="70" y="36" width="135" height="220" rx="4" fill="#ddd6fe" stroke="#6d28d9" stroke-width="1.8"/>
+    <text x="137" y="58" text-anchor="middle" font-size="10" font-weight="bold" fill="#4c1d95">Frame #1</text>
+    <text x="137" y="72" text-anchor="middle" font-size="9" fill="#5b21b6">t = 0.033 s</text>
+
+    <!-- Frame #0 (Front) -->
+    <rect x="0" y="54" width="135" height="220" rx="4" fill="#ffffff" stroke="#4c1d95" stroke-width="2.5"/>
+    <rect x="8" y="62" width="119" height="28" rx="3" fill="#4c1d95"/>
+    <text x="67" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Frame #0 (t = 0.000s)</text>
+    <text x="67" y="108" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">720 × 1280 × 3</text>
+    <text x="67" y="126" text-anchor="middle" font-size="9.5" fill="#334155">Vertical Portrait Grid</text>
+    <text x="67" y="144" text-anchor="middle" font-size="9.5" fill="#dc2626">R: [1280 × 720]</text>
+    <text x="67" y="160" text-anchor="middle" font-size="9.5" fill="#16a34a">G: [1280 × 720]</text>
+    <text x="67" y="176" text-anchor="middle" font-size="9.5" fill="#2563eb">B: [1280 × 720]</text>
+    <text x="67" y="202" text-anchor="middle" font-size="9" fill="#475569">I-Frame (Keyframe)</text>
+    <text x="67" y="216" text-anchor="middle" font-size="9" fill="#475569">Full spatial image</text>
+    <text x="67" y="242" text-anchor="middle" font-size="9" fill="#6b21a8">Subsequent P/B frames</text>
+    <text x="67" y="255" text-anchor="middle" font-size="9" fill="#6b21a8">store motion deltas</text>
+
+    <!-- Time Axis Arrow -->
+    <line x1="145" y1="285" x2="355" y2="215" stroke="#5b21b6" stroke-width="2.5" marker-end="url(#arr-purple)"/>
+    <text x="265" y="275" font-size="11" font-weight="bold" fill="#5b21b6">TIME AXIS (T = 1522 Frames)</text>
+    <text x="265" y="290" font-size="10" fill="#6b21a8">Δt = 1 / 30 fps = 33.33 ms per frame</text>
+  </g>
+
+  <!-- Right Side of Visual Panel: What Time Looks Like Mathematically -->
+  <g transform="translate(430, 360)">
+    <!-- Box A: Inter-Frame Pixel Delta -->
+    <rect x="0" y="0" width="450" height="128" rx="6" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="14" y="22" font-size="12" font-weight="bold" fill="#581c87">A. Inter-Frame Pixel Delta: ΔI(t) = |Frame(t) − Frame(t−1)|</text>
+    <text x="14" y="42" font-size="10.5" fill="#334155">Subtracts consecutive 1280×720 grayscale matrices every 33.3 ms:</text>
+    <text x="14" y="60" font-size="10.5" fill="#334155">• Static background pixels = 0; moving contours &gt; 0.</text>
+    <text x="14" y="78" font-size="10.5" fill="#334155">• Your video: Mean Δ = 10.76, Std = 4.98, Brightness Flicker Std = 3.38.</text>
+    <text x="14" y="96" font-size="10.5" font-weight="bold" fill="#b91c1c">• AI Video Artifact: High-frequency texture "shimmering" &amp; identity drift</text>
+    <text x="14" y="112" font-size="10.5" fill="#b91c1c">  because diffusion models re-synthesize pixels frame-by-frame.</text>
+
+    <!-- Box B: Dense Optical Flow Vector Field -->
+    <rect x="0" y="142" width="450" height="162" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="14" y="164" font-size="12" font-weight="bold" fill="#1e3a8a">B. Dense Optical Flow Vector Grid: (1280 × 720 × 2)</text>
+    <text x="14" y="184" font-size="10.5" fill="#334155">Tracks where every pixel moves between t and t+1 as a 2D vector (dx, dy):</text>
+
+    <!-- Mini Vector Field Grid -->
+    <g transform="translate(18, 196)">
+      <rect x="0" y="0" width="92" height="92" fill="#ffffff" stroke="#2563eb"/>
+      <line x1="30" y1="0" x2="30" y2="92" stroke="#dbeafe"/>
+      <line x1="61" y1="0" x2="61" y2="92" stroke="#dbeafe"/>
+      <line x1="0" y1="30" x2="92" y2="30" stroke="#dbeafe"/>
+      <line x1="0" y1="61" x2="92" y2="61" stroke="#dbeafe"/>
+      <!-- Vectors -->
+      <line x1="15" y1="15" x2="24" y2="10" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="45" y1="15" x2="55" y2="12" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="75" y1="15" x2="84" y2="11" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="15" y1="45" x2="25" y2="41" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="45" y1="45" x2="56" y2="40" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="75" y1="45" x2="85" y2="42" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="15" y1="75" x2="23" y2="72" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="45" y1="75" x2="54" y2="71" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
+      <line x1="75" y1="75" x2="83" y2="72" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
+    </g>
+
+    <g transform="translate(124, 204)" font-size="10.2" fill="#334155">
+      <text x="0" y="10">• Magnitude = √(dx² + dy²) pixels/frame.</text>
+      <text x="0" y="28">• Your video Mean Flow = 2.60 px/frame.</text>
+      <text x="0" y="46">• Real physics: rigid objects move with</text>
+      <text x="0" y="60">  locally coherent vector fields.</text>
+      <text x="0" y="78" fill="#b91c1c" font-weight="bold">• AI Video: Morphing limbs &amp; warping</text>
+      <text x="0" y="92" fill="#b91c1c">  backgrounds break optical flow continuity.</text>
+    </g>
+  </g>
+
+  <!-- ==================== RIGHT: AUDIO SIGNAL & SPECTROGRAM ==================== -->
+  <rect x="920" y="268" width="500" height="515" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <rect x="920" y="268" width="500" height="34" rx="10" fill="#0f766e"/>
+  <text x="938" y="290" fill="#ffffff" font-size="13.5" font-weight="bold">3. AUDIO COMPONENT: 1D WAVEFORM → 2D STFT GRID</text>
+
+  <!-- Step A: 1D PCM Waveform -->
+  <text x="938" y="322" font-size="12" font-weight="bold" fill="#0f172a">A. Raw 1D PCM Waveform (Air Pressure vs. Time)</text>
+  <text x="938" y="339" font-size="10.5" fill="#475569">1D Float32 Array: 1,118,751 samples @ 22,050 Hz (1 sample every 45.35 μs)</text>
+
+  <rect x="938" y="348" width="464" height="105" rx="6" fill="#f0fdfa" stroke="#0d9488"/>
+  <!-- Zero line -->
+  <line x1="948" y1="400" x2="1392" y2="400" stroke="#99f6e4" stroke-width="1.5"/>
+  <text x="952" y="364" font-size="9.5" fill="#0f766e">+1.0 (Max Compression)</text>
+  <text x="952" y="446" font-size="9.5" fill="#0f766e">-1.0 (Max Rarefaction)</text>
+  <!-- Simulated Speech Waveform -->
+  <path d="M 950 400 L 965 398 L 975 385 L 982 418 L 990 365 L 998 435 L 1006 372 L 1014 422 L 1022 392 L 1035 399 L 1055 400 L 1070 380 L 1078 428 L 1086 356 L 1094 442 L 1102 362 L 1110 430 L 1118 378 L 1126 415 L 1138 398 L 1165 400 L 1180 388 L 1190 416 L 1200 360 L 1210 438 L 1220 368 L 1230 426 L 1240 382 L 1252 405 L 1275 400 L 1295 375 L 1305 430 L 1315 358 L 1325 440 L 1335 370 L 1345 420 L 1358 395 L 1390 400"
+        fill="none" stroke="#0d9488" stroke-width="2"/>
+  <text x="1280" y="364" font-size="9.5" fill="#115e59" font-weight="bold">Dynamic Range: 50.62 dB</text>
+
+  <!-- Arrow 1D -> 2D STFT -->
+  <line x1="1170" y1="453" x2="1170" y2="483" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <text x="1182" y="473" font-size="10" font-weight="bold" fill="#0f766e">Sliding Window FFT (n_fft=2048, hop=512)</text>
+
+  <!-- Step B: 2D STFT Spectrogram Matrix -->
+  <text x="938" y="502" font-size="12" font-weight="bold" fill="#0f172a">B. 2D STFT Time-Frequency Grid: (1025 × 2186)</text>
+  <rect x="938" y="512" width="464" height="130" rx="6" fill="#1e1b4b" stroke="#0f172a"/>
+  <!-- Frequency Bands (Harmonics & Formants) -->
+  <line x1="945" y1="628" x2="1395" y2="628" stroke="#fde047" stroke-width="4" opacity="0.9"/>
+  <line x1="945" y1="612" x2="1395" y2="612" stroke="#f97316" stroke-width="3" opacity="0.85"/>
+  <line x1="945" y1="594" x2="1395" y2="594" stroke="#ea580c" stroke-width="2.5" opacity="0.75"/>
+  <line x1="945" y1="572" x2="1395" y2="572" stroke="#c2410c" stroke-width="2" opacity="0.6"/>
+  <line x1="945" y1="548" x2="1395" y2="548" stroke="#7c2d12" stroke-width="1.5" opacity="0.45"/>
+  <!-- Spectral Rolloff Line -->
+  <line x1="945" y1="562" x2="1395" y2="562" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="950" y="528" font-size="9.5" fill="#e2e8f0">11,025 Hz (Nyquist Limit — High Treble)</text>
+  <text x="950" y="556" font-size="9.5" fill="#38bdf8" font-weight="bold">--- 85% Spectral Rolloff: 4,035.6 Hz</text>
+  <text x="950" y="606" font-size="9.5" fill="#fed7aa">Spectral Centroid (Brightness): 2,025.4 Hz</text>
+  <text x="950" y="638" font-size="9.5" fill="#fef08a" font-weight="bold">0 Hz — Fundamental Pitch F0 Mean: 327.3 Hz (Std: 255.3 Hz)</text>
+
+  <!-- Audio AI Forensics Notes -->
+  <g transform="translate(938, 660)" font-size="10.5" fill="#334155">
+    <text x="0" y="0" font-weight="bold" fill="#0f172a">C. Acoustic Signatures for AI Voice / Deepfake Detection:</text>
+    <text x="0" y="18">• <tspan font-weight="bold">Pitch (F0) Variance:</tspan> Human speech varies naturally (your file Std = 255.3 Hz);</text>
+    <text x="10" y="33">early TTS models exhibit overly flat, robotic pitch contours.</text>
+    <text x="0" y="51">• <tspan font-weight="bold">High-Freq Vocoder Cutoff:</tspan> Neural vocoders often chop frequencies sharply</text>
+    <text x="10" y="66">above 8 kHz or 16 kHz, leaving an unnatural dark band at the top of STFT.</text>
+    <text x="0" y="84">• <tspan font-weight="bold">MFCCs (13 Coefficients):</tspan> Capture vocal tract shape &amp; breathing micro-pauses.</text>
+    <text x="0" y="102">• <tspan font-weight="bold">Audio-Visual Sync:</tspan> Cross-correlates lip aperture motion with RMS energy.</text>
+  </g>
+
+  <!-- ==================== BOTTOM: UNIFIED SUMMARY & MEANING ==================== -->
+  <rect x="20" y="800" width="1400" height="240" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="20" y="800" width="1400" height="32" rx="10" fill="#334155"/>
+  <text x="38" y="821" fill="#ffffff" font-size="13.5" font-weight="bold">4. HOW TIME, SPACE, AND SOUND INTERLOCK IN A VIDEO FILE</text>
+
+  <g transform="translate(40, 852)" font-size="11.5">
+    <text x="0" y="0" font-weight="bold" fill="#0f172a">1. Multiplexed Container (MP4):</text>
+    <text x="245" y="0" fill="#334155">Video and audio are completely separate mathematical streams interleaved inside `mdat` and aligned via timestamps in `moov`.</text>
+
+    <text x="0" y="27" font-weight="bold" fill="#0f172a">2. 4D Visual Tensor (T, H, W, C):</text>
+    <text x="245" y="27" fill="#334155">Adding Time (T = 1,522 frames at 30 Hz) turns a 3D image into a 4D block. A 50-second HD clip expands from 17.8 MB on disk to 3.92 GB raw.</text>
+
+    <text x="0" y="54" font-weight="bold" fill="#0f172a">3. Temporal Coherence &amp; Flow:</text>
+    <text x="245" y="54" fill="#334155">Real cameras capture continuous physical motion (smooth optical flow vectors); generative video models often warp geometry or flicker between frames.</text>
+
+    <text x="0" y="81" font-weight="bold" fill="#0f172a">4. 1D Audio PCM Waveform:</text>
+    <text x="245" y="81" fill="#334155">Sound is stored as a 1D list of air-pressure amplitudes sampled 44,100 times/sec (downsampled to 22,050 Hz for analysis = 1,118,751 numbers).</text>
+
+    <text x="0" y="108" font-weight="bold" fill="#0f172a">5. 2D STFT Spectrogram Grid:</text>
+    <text x="245" y="108" fill="#334155">Applying an FFT to overlapping audio chunks converts 1D sound into a 2D image-like grid (1,025 frequencies × 2,186 time slices) measured in dB.</text>
+
+    <text x="0" y="135" font-weight="bold" fill="#0f172a">6. Multimodal AI Detection:</text>
+    <text x="245" y="135" fill="#334155">Combining spatial artifacts (FFT/noise), temporal anomalies (optical flow/flicker), and acoustic cues (F0 pitch/vocoder cutoffs) catches deepfakes.</text>
+  </g>
+</svg>
