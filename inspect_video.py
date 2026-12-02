@@ -18,6 +18,36 @@ def get_ffprobe_streams(filepath):
     result = subprocess.run(cmd, capture_output=True, text=True, check=True)
     return json.loads(result.stdout)
 
+def analyze_gop_compression(filepath):
+    """Extracts I/P/B frame counts, mean packet sizes, and GOP ratios via ffprobe."""
+    cmd = [
+        "ffprobe", "-v", "quiet", "-select_streams", "v:0",
+        "-show_entries", "frame=pict_type,pkt_size", "-of", "csv=p=0", filepath
+    ]
+    result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    sizes = {"I": [], "P": [], "B": []}
+    for line in result.stdout.strip().splitlines():
+        parts = line.strip().split(",")
+        if len(parts) == 2 and parts[0].isdigit() and parts[1] in sizes:
+            sizes[parts[1]].append(int(parts[0]))
+
+    i_cnt, p_cnt, b_cnt = len(sizes["I"]), len(sizes["P"]), len(sizes["B"])
+    total = i_cnt + p_cnt + b_cnt
+    i_mean = float(np.mean(sizes["I"])) if i_cnt else 0.0
+    p_mean = float(np.mean(sizes["P"])) if p_cnt else 0.0
+    b_mean = float(np.mean(sizes["B"])) if b_cnt else 0.0
+
+    return {
+        "i_frame_count": i_cnt,
+        "p_frame_count": p_cnt,
+        "b_frame_count": b_cnt,
+        "i_frame_mean_bytes": i_mean,
+        "p_frame_mean_bytes": p_mean,
+        "b_frame_mean_bytes": b_mean,
+        "b_to_i_byte_ratio": float(b_mean / i_mean) if i_mean > 0 else 0.0,
+        "mean_gop_length": float(total / i_cnt) if i_cnt > 0 else float(total),
+    }
+
 def analyze_temporal_frames(filepath, max_frames=150, show_raw=False):
     cap = cv2.VideoCapture(filepath)
     fps = cap.get(cv2.CAP_PROP_FPS)
@@ -184,6 +214,7 @@ def inspect_video(filepath, label="unknown", max_frames=150, show_raw=False, exp
             print(f"    Codec: {audio_codec} | Sample Rate: {stream.get('sample_rate')} Hz | Channels: {stream.get('channels')}")
 
     print(f"\n--- 2. Temporal Visual Consistency (First {max_frames} Frames) ---")
+    gop_stats = analyze_gop_compression(filepath)
     temporal_stats = analyze_temporal_frames(filepath, max_frames=max_frames, show_raw=show_raw)
     for k, v in temporal_stats.items():
         print(f"  {k}: {v}")
@@ -201,6 +232,7 @@ def inspect_video(filepath, label="unknown", max_frames=150, show_raw=False, exp
             "container_bitrate": int(fmt.get("bit_rate", 0)),
             "video_codec": video_codec,
             "audio_codec": audio_codec,
+            **gop_stats,
             **temporal_stats,
             **audio_stats
         }
