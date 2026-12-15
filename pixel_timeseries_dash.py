@@ -57,15 +57,15 @@ app.layout = html.Div(
                 ]),
                 html.Div([
                     html.Label("Frame Index (Preview):"),
-                    dcc.Input(id="frame-input", type="number", value=0, min=0, step=1, style={"width": "100px"}),
+                    dcc.Input(id="frame-input", type="text", value=0, min=0, step=1, style={"width": "105px", "padding": "6px 10px", "fontSize": "15px", "backgroundColor": "#f8fafc", "color": "#0f172a", "fontWeight": "bold", "border": "2px solid #38bdf8", "borderRadius": "6px"}),
                 ]),
                 html.Div([
                     html.Label("Pixel X (Col):"),
-                    dcc.Input(id="x-input", type="number", value=360, min=0, step=1, style={"width": "90px"}),
+                    dcc.Input(id="x-input", type="text", value=360, min=0, step=1, style={"width": "105px", "padding": "6px 10px", "fontSize": "15px", "backgroundColor": "#f8fafc", "color": "#0f172a", "fontWeight": "bold", "border": "2px solid #38bdf8", "borderRadius": "6px"}),
                 ]),
                 html.Div([
                     html.Label("Pixel Y (Row):"),
-                    dcc.Input(id="y-input", type="number", value=640, min=0, step=1, style={"width": "90px"}),
+                    dcc.Input(id="y-input", type="text", value=640, min=0, step=1, style={"width": "105px", "padding": "6px 10px", "fontSize": "15px", "backgroundColor": "#f8fafc", "color": "#0f172a", "fontWeight": "bold", "border": "2px solid #38bdf8", "borderRadius": "6px"}), html.Button("Inspect Pixel", id="submit-btn", n_clicks=0, style={"padding": "8px 16px", "fontSize": "15px", "fontWeight": "bold", "backgroundColor": "#0284c7", "color": "#ffffff", "border": "none", "borderRadius": "6px", "cursor": "pointer"}),
                 ]),
             ],
         ),
@@ -100,9 +100,9 @@ def update_coords_on_click(click_data, cur_x, cur_y):
     Input("video-dropdown", "value"),
     Input("frame-input", "value"),
     Input("x-input", "value"),
-    Input("y-input", "value"),
+    Input("y-input", "value"), Input("submit-btn", "n_clicks"),
 )
-def update_dashboard(video_path, frame_idx, px, py):
+def update_dashboard(video_path, frame_idx, px, py, _n):
     tensor, fps, temporal_std = load_video_tensor(video_path, max_frames=300)
     T, H, W, _ = tensor.shape
 

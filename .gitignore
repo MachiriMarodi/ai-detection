@@ -10,3 +10,4 @@ __pycache__/
 raw_grids/
 ai_samples/
 video_decomposition/
+dash.log
