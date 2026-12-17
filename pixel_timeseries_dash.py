@@ -12,7 +12,7 @@ import traceback as _tb
 import dash
 import dash
 import dash
-DEBUG_CALLBACKS = True  # Set to False to disable callback debug logs
+DEBUG_CALLBACKS = False  # Set to False to disable callback debug logs
 
 def _dbg(msg):
     if DEBUG_CALLBACKS:
