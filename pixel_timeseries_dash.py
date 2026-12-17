@@ -118,6 +118,7 @@ app.layout = html.Div(
     Input("spatial-view", "clickData"),
     State("x-input", "value"),
     State("y-input", "value"),
+    prevent_initial_call=True,
 )
 def update_coords_on_click(click_data, cur_x, cur_y):
     _trig = dash.callback_context.triggered[0]["prop_id"] if getattr(dash, "callback_context", None) and dash.callback_context.triggered else "init"
@@ -214,6 +215,16 @@ def update_dashboard(video_path, frame_idx, px, py, _n):
 
     _dbg(f"DONE update_dashboard | T={T} H={H} W={W} px={px} py={py}")
     return spatial_fig, ts_fig
+
+
+# Pre-warm default video cache so the first browser load renders immediately
+try:
+    _default_vid = "ai_samples/videos/adobe_firefly/hf_chocolate-bar-adobe-firefly.mp4"
+    _dbg(f"Pre-warming cache for {_default_vid}...")
+    load_video_tensor(_default_vid, max_frames=300)
+    _dbg("Cache pre-warm complete.")
+except Exception as _e:
+    _dbg(f"Cache pre-warm skipped: {_e}")
 
 if __name__ == "__main__":
     app.run(debug=False, host="127.0.0.1", port=8050)
