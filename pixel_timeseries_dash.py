@@ -6,6 +6,20 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 from dash import Dash, dcc, html, Input, Output, State
 
+import datetime as _dt
+import traceback as _tb
+
+import dash
+import dash
+import dash
+DEBUG_CALLBACKS = True  # Set to False to disable callback debug logs
+
+def _dbg(msg):
+    if DEBUG_CALLBACKS:
+        ts = _dt.datetime.now().strftime("%H:%M:%S.%f")[:-3]
+        print(f"[DEBUG {ts}] {msg}", flush=True)
+
+
 # Discover available videos in repo
 VIDEO_CANDIDATES = sorted(
     glob.glob("*.mp4") + glob.glob("ai_samples/videos/**/*.mp4", recursive=True)
@@ -15,26 +29,43 @@ if not VIDEO_CANDIDATES:
 
 CACHE = {}
 
-def load_video_tensor(video_path, max_frames=300):
-    """Loads up to max_frames into a (T, H, W, 3) uint8 RGB array (cached in RAM)."""
-    if video_path in CACHE:
-        return CACHE[video_path]
+from functools import lru_cache
 
+@lru_cache(maxsize=2)
+def load_video_tensor(video_path, max_frames=300):
     cap = cv2.VideoCapture(video_path)
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
     frames = []
-    while len(frames) < max_frames:
-        ret, bgr = cap.read()
+    mean = None
+    m2 = None
+    count = 0
+
+    while count < max_frames:
+        ret, frame = cap.read()
         if not ret:
             break
-        frames.append(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
-    cap.release()
+        rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+        frames.append(rgb)
 
-    tensor = np.array(frames, dtype=np.uint8)  # shape: (T, H, W, 3)
-    # Precompute temporal std across frames for volatility heatmap
-    temporal_std = np.mean(np.std(tensor.astype(np.float32), axis=0), axis=2)
-    CACHE[video_path] = (tensor, fps, temporal_std)
-    return CACHE[video_path]
+        # Welford's online variance on 2x downsampled luminance to avoid 4x float32 tensor RAM spike
+        gray_small = cv2.cvtColor(rgb[::2, ::2], cv2.COLOR_RGB2GRAY).astype(np.float32)
+        count += 1
+        if mean is None:
+            mean = gray_small
+            m2 = np.zeros_like(gray_small, dtype=np.float32)
+        else:
+            delta = gray_small - mean
+            mean += delta / count
+            m2 += delta * (gray_small - mean)
+
+    cap.release()
+    if not frames:
+        raise ValueError(f"No frames read from {video_path}")
+
+    tensor = np.stack(frames, axis=0)  # stays compact uint8
+    temporal_std = np.sqrt(m2 / max(1, count - 1))
+    return tensor, fps, temporal_std
+
 
 app = Dash(__name__)
 app.title = "AI Forensics — Pixel Time-Series Inspector"
@@ -89,6 +120,8 @@ app.layout = html.Div(
     State("y-input", "value"),
 )
 def update_coords_on_click(click_data, cur_x, cur_y):
+    _trig = dash.callback_context.triggered[0]["prop_id"] if getattr(dash, "callback_context", None) and dash.callback_context.triggered else "init"
+    _dbg(f"CALL update_coords_on_click | triggered={_trig} | click_data={click_data}, cur_x={cur_x}, cur_y={cur_y}")
     if click_data and "points" in click_data and click_data["points"]:
         pt = click_data["points"][0]
         return int(round(pt["x"])), int(round(pt["y"]))
@@ -103,6 +136,8 @@ def update_coords_on_click(click_data, cur_x, cur_y):
     Input("y-input", "value"), Input("submit-btn", "n_clicks"),
 )
 def update_dashboard(video_path, frame_idx, px, py, _n):
+    _trig = dash.callback_context.triggered[0]["prop_id"] if getattr(dash, "callback_context", None) and dash.callback_context.triggered else "init"
+    _dbg(f"CALL update_dashboard | triggered={_trig} | video_path={video_path}, frame_idx={frame_idx}, px={px}, py={py}, _n={_n}")
     tensor, fps, temporal_std = load_video_tensor(video_path, max_frames=300)
     T, H, W, _ = tensor.shape
 
@@ -116,7 +151,7 @@ def update_dashboard(video_path, frame_idx, px, py, _n):
         subplot_titles=(f"Frame {frame_idx} (Click Pixel)", "Temporal Pixel Volatility (Std Dev)")
     )
     spatial_fig.add_trace(go.Image(z=tensor[frame_idx]), row=1, col=1)
-    spatial_fig.add_trace(go.Heatmap(z=temporal_std, colorscale="Inferno", showscale=False), row=1, col=2)
+    spatial_fig.add_trace(go.Heatmap(z=temporal_std, dx=2, dy=2, colorscale="Inferno", showscale=False), row=1, col=2)
 
     # Crosshair marker at selected (px, py)
     for col in (1, 2):
@@ -177,6 +212,7 @@ def update_dashboard(video_path, frame_idx, px, py, _n):
         legend=dict(orientation="h", y=1.06, x=0.65)
     )
 
+    _dbg(f"DONE update_dashboard | T={T} H={H} W={W} px={px} py={py}")
     return spatial_fig, ts_fig
 
 if __name__ == "__main__":
